@@ -59,6 +59,15 @@ async function enderecoDoWebview(pasta: string): Promise<string> {
   throw new Error('o WebView não abriu a porta dos testes');
 }
 
+/** Tenta até o WebView terminar de abrir. */
+async function conectarAoWebview(pasta: string): Promise<Browser> {
+  let navegador: Browser | undefined;
+  await expect(async () => {
+    navegador = await chromium.connectOverCDP(await enderecoDoWebview(pasta));
+  }).toPass({ timeout: 30_000 });
+  return navegador!;
+}
+
 /** Pasta de usuário de mentira: o PowerShell grava nela o histórico do que o teste digita. */
 async function criarCasa(pasta: string): Promise<string> {
   const casa = join(pasta, 'casa');
@@ -132,11 +141,7 @@ export async function comAplicativoAberto(
   const processo = chamar(argumentos);
   let webview: number | undefined;
   try {
-    await expect(async () => {
-      const resposta = await fetch(`${await enderecoDoWebview(pasta)}/json/version`);
-      expect(resposta.ok).toBe(true);
-    }).toPass({ timeout: 30_000 });
-    const navegador = await chromium.connectOverCDP(await enderecoDoWebview(pasta));
+    const navegador = await conectarAoWebview(pasta);
     webview = await processoDoWebview(navegador);
     await usar({ navegador, processo, chamarDeNovo: chamar });
     await navegador.close();
