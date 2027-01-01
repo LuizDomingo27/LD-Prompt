@@ -53,8 +53,10 @@ test('Ctrl+C interrompe um programa, mesmo aberto por quem desligou a tecla', as
 
 /** Mostra a próxima tecla como o .NET a recebe. */
 async function teclar(app: Aplicativo, combinacao: string): Promise<void> {
-  await app.digitar('cls; $t = [Console]::ReadKey($true); "tecla=$($t.Modifiers)+$($t.Key);"\r');
-  // O comando some da tela quando o `cls` roda, e só então a leitura começa.
+  await app.digitar('cls; $t = [Console]::ReadKey($true); "tecla=$($t.Modifiers)+$($t.Key);"');
+  await expect(app.tela()).toContainText('ReadKey');
+  await app.digitar('\r');
+  // O comando some da tela quando o `cls` roda. Antes disso, a tecla ficaria com o editor de linha.
   await expect(app.tela()).not.toContainText('ReadKey');
   await app.pagina.keyboard.press(combinacao);
 }

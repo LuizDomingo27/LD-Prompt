@@ -1,0 +1,40 @@
+# Segurança do código e da própria esteira: na PR da dev para a main e toda segunda-feira.
+name: Semgrep
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analise:
+    name: Semgrep
+    if: github.event_name != 'pull_request' || github.head_ref == 'dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: semgrep/semgrep:1.190.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # As regras excluídas só pedem para reler todo uso destas funções do Rust, e os daqui já foram relidos.
+      - name: Analisar
+        run: >-
+          semgrep scan
+          --config p/default
+          --config p/typescript
+          --config p/rust
+          --config p/github-actions
+          --config p/owasp-top-ten
+          --exclude-rule rust.lang.security.args-os.args-os
+          --exclude-rule rust.lang.security.current-exe.current-exe
+          --exclude-rule rust.lang.security.temp-dir.temp-dir
+          --exclude-rule rust.lang.security.unsafe-usage.unsafe-usage
+          --metrics off
+          --error

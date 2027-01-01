@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { configuracoesDeFabrica } from '../apoio/configuracoes';
-import { expect, test } from './aplicativo';
+import { ADMINISTRADOR, expect, test } from './aplicativo';
 
 test.skip(process.platform !== 'win32', 'O WebKitGTK do Linux não aceita o Playwright.');
 
@@ -76,6 +76,7 @@ test('a segunda janela acompanha as preferências da primeira', async ({ app }) 
 });
 
 test.describe('com placa de vídeo', () => {
+  test.skip(ADMINISTRADOR, 'No registro, a opção que desliga a placa vale para todos os testes.');
   test.use({ argumentosNavegador: '' });
 
   test('desenha pelo WebGL e continua funcionando', async ({ app }) => {

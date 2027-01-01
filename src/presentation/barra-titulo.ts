@@ -5,18 +5,18 @@ import { criar } from './dom';
 import { icone, type NomeIcone } from './icones';
 
 const MARCA_DE_ADMINISTRADOR = 'Administrador: ';
+/** O Windows põe a marca, no idioma dele, no título do shell que o usuário não personalizou. */
+const MARCA_DO_WINDOWS = /^Administra(?:dor|tor): /;
 
 export class BarraTitulo {
-  private readonly marca: string;
   private readonly titulo = criar('h1', { classe: 'titulo-texto' });
   readonly elemento: HTMLElement;
 
   constructor(
     private readonly janela: Janela,
     private readonly executar: (tarefa: Promise<void>) => void,
-    administrador: boolean,
+    private readonly administrador: boolean,
   ) {
-    this.marca = administrador ? MARCA_DE_ADMINISTRADOR : '';
     // O Tauri usa este atributo para arrastar a janela e para maximizar com dois cliques.
     const arrastavel = { 'data-tauri-drag-region': 'deep' };
     this.elemento = criar(
@@ -35,7 +35,9 @@ export class BarraTitulo {
 
   /** Como no Windows, a marca de administrador vem antes do que o shell informar. */
   definir(informado: string): void {
-    const titulo = this.marca + informado;
+    const titulo = this.administrador
+      ? MARCA_DE_ADMINISTRADOR + informado.replace(MARCA_DO_WINDOWS, '')
+      : informado;
     if (this.titulo.textContent === titulo) return;
     this.titulo.textContent = titulo;
     this.executar(this.janela.definirTitulo(titulo));

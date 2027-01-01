@@ -399,6 +399,16 @@ describe('janela de administrador', () => {
     await esperarTitulo(c, 'Administrador: ana@estacao');
   });
 
+  it('não repete a marca que o Windows já pôs no título do shell', async () => {
+    const c = await noWindows(true);
+    for (const marca of ['Administrador', 'Administrator']) {
+      c.emulador().ouvintes.aoMudarTitulo(`${marca}: Windows PowerShell`);
+      await esperarTitulo(c, 'Administrador: Windows PowerShell');
+      c.emulador().ouvintes.aoMudarTitulo('outro');
+      await esperarTitulo(c, 'Administrador: outro');
+    }
+  });
+
   it('é oferecida no menu de uma janela comum do Windows', async () => {
     const c = await noWindows(false);
     await c.abrirMenu('Arquivo');

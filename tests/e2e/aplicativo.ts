@@ -1,8 +1,7 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { createServer } from 'node:net';
+import { glob, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
@@ -50,13 +49,23 @@ interface Opcoes {
   readonly argumentos: readonly string[];
 }
 
-async function portaLivre(): Promise<number> {
-  const servidor = createServer().listen(0, '127.0.0.1');
-  await once(servidor, 'listening');
-  const endereco = servidor.address();
-  servidor.close();
-  if (endereco === null || typeof endereco === 'string') throw new Error('sem porta livre');
-  return endereco.port;
+/** A porta que o WebView escolheu. Ele a grava na pasta de dados, seja ela a do teste ou a padrão. */
+async function enderecoDoWebview(pasta: string): Promise<string> {
+  const dados = '{webview*,casa/AppData/Local/*}/EBWebView/DevToolsActivePort';
+  for await (const arquivo of glob(dados, { cwd: pasta })) {
+    const [porta] = (await readFile(join(pasta, arquivo), 'utf8')).split('\n');
+    return `http://127.0.0.1:${porta}`;
+  }
+  throw new Error('o WebView não abriu a porta dos testes');
+}
+
+/** Tenta até o WebView terminar de abrir. */
+async function conectarAoWebview(pasta: string): Promise<Browser> {
+  let navegador: Browser | undefined;
+  await expect(async () => {
+    navegador = await chromium.connectOverCDP(await enderecoDoWebview(pasta));
+  }).toPass({ timeout: 30_000 });
+  return navegador!;
 }
 
 /** Pasta de usuário de mentira: o PowerShell grava nela o histórico do que o teste digita. */
@@ -118,12 +127,12 @@ export async function comAplicativoAberto(
 ): Promise<void> {
   const { pasta, executavel = EXECUTAVEL, argumentos = [], ambiente = {} } = abertura;
   if (!existsSync(executavel)) throw new Error('Compile antes: npm run build:e2e');
-  const porta = await portaLivre();
   const navegacao = abertura.argumentosNavegador ?? SEM_PLACA_DE_VIDEO;
   const env = {
     ...process.env,
     USERPROFILE: await criarCasa(pasta),
-    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${porta} ${navegacao}`,
+    // O WebView ignora a variável em programas de administrador. Neles, a esteira usa o registro.
+    WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=0 ${navegacao}`,
     ...ambiente,
   };
   // No Windows, `detached` abre o programa com o Ctrl+C desligado, como fazem alguns lançadores.
@@ -132,10 +141,7 @@ export async function comAplicativoAberto(
   const processo = chamar(argumentos);
   let webview: number | undefined;
   try {
-    await expect(async () => {
-      expect((await fetch(`http://127.0.0.1:${porta}/json/version`)).ok).toBe(true);
-    }).toPass({ timeout: 30_000 });
-    const navegador = await chromium.connectOverCDP(`http://127.0.0.1:${porta}`);
+    const navegador = await conectarAoWebview(pasta);
     webview = await processoDoWebview(navegador);
     await usar({ navegador, processo, chamarDeNovo: chamar });
     await navegador.close();
