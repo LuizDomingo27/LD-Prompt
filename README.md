@@ -38,7 +38,8 @@ seu histórico e a mesma política de execução.
 
 O que continua com o Windows: scripts e tarefas que chamam `powershell.exe` direto, e a janela em que
 abrem os `.bat` e programas de console clicados no Explorer. O Windows também não deixa arrastar um
-arquivo do Explorer para uma janela de administrador, e o CMD não abre em pasta de rede (`\\servidor\pasta`).
+arquivo do Explorer para uma janela de administrador nem abrir o programa só pelo nome (`start ld-prompt`)
+a partir dela, e o CMD não abre em pasta de rede (`\\servidor\pasta`).
 
 ## Desenvolver
 

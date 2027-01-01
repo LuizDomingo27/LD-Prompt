@@ -1,7 +1,7 @@
 /** O que só o Windows de verdade mostra: o instalador e um arquivo arrastado de outro programa. */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -118,13 +118,19 @@ test.describe('instalado', () => {
     for (const menu of MENUS) expect(valorPadrao(menu), menu).toBe(`"${programa}" "%V\\."`);
     expect(valorPadrao(PROGRAMAS)).toBe(programa);
 
-    // Pelo nome, como no Win+R. O processo termina antes de abrir a janela.
+    // Pelo nome, como no Win+R; para o administrador, o Windows não consulta o registro da pessoa.
+    const nome = ADMINISTRADOR ? programa : 'ld-prompt';
+    // O processo termina antes de abrir a janela.
     const abrir =
-      '$aberto = Start-Process ld-prompt -PassThru; $aberto.Path; $aberto | Stop-Process';
+      '$aberto = Start-Process $env:NOME -PassThru; $aberto.Path; $aberto | Stop-Process';
     const aberto = execFileSync('powershell.exe', ['-NoProfile', '-Command', abrir], {
-      env: { ...process.env, LDPROMPT_PASTA: join(destino, 'dados') },
+      env: { ...process.env, LDPROMPT_PASTA: join(destino, 'dados'), NOME: nome },
     });
-    expect(aberto.toString().trim()).toBe(programa);
+    // A pasta temporária da esteira vem no formato curto (`RUNNER~1`).
+    const [obtido, esperado] = [aberto.toString().trim(), programa].map((c) =>
+      realpathSync.native(c),
+    );
+    expect(obtido).toBe(esperado);
 
     // `_?=` faz o desinstalador terminar antes de responder.
     execFileSync(join(destino, 'uninstall.exe'), ['/S', `_?=${destino}`]);
