@@ -93,10 +93,19 @@ jobs:
         run: npm run teste:rust
       # Depois dos testes do Rust: eles trocam o executável por um que depende do servidor de desenvolvimento.
       - name: Compilar o aplicativo e o instalador
+        id: compilar
         run: npm run build:maquina
+      # Aqui tudo roda como administrador, e nele o WebView2 só aceita opções pela política da máquina:
+      # https://learn.microsoft.com/microsoft-edge/webview2/concepts/security
+      - name: Abrir o WebView aos testes
+        run: |
+          $politica = 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+          New-Item $politica -Force | Out-Null
+          Set-ItemProperty $politica ld-prompt.exe '--remote-debugging-port=0 --disable-3d-apis'
       - name: Testes do aplicativo
         run: npm run teste:e2e
       - name: Instalador e arquivo arrastado
+        if: ${{ !cancelled() && steps.compilar.outcome == 'success' }}
         run: npm run teste:maquina
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()

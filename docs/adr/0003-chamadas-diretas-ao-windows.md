@@ -17,3 +17,5 @@ Para substituir a janela do PowerShell, o aplicativo precisa saber se é adminis
 - Cada abertura como administrador é um processo. As janelas abertas a partir dela ficam nele.
 - As duas janelas usam o mesmo arquivo de configuração. Se uma grava, a outra recusa gravar por cima e pede para abrir de novo.
 - `LDPROMPT_PASTA` não chega à janela de administrador, porque o Windows a abre com o ambiente do usuário.
+- A Microsoft [recomenda](https://learn.microsoft.com/microsoft-edge/webview2/concepts/security) não manter o WebView2 em processo de administrador. Aceitamos o risco porque os comandos do terminal precisam desses poderes, a janela não abre conteúdo externo e cada abertura é confirmada pelo usuário. Separar a tela do terminal em dois processos fica para quando houver motivo.
+- Na janela de administrador, o WebView2 ignora variáveis de ambiente e o registro do usuário. Os testes da esteira abrem a porta de depuração pela política da máquina (`HKLM`).
