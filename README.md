@@ -130,8 +130,9 @@ docs/                     Especificação e decisões de arquitetura (adr/)
 
 ## Esteira do GitHub
 
-Checagem, auditoria de dependências e CodeQL rodam **só na PR da `dev` para a `main`** ou à mão.
-Auditoria e CodeQL também rodam toda segunda-feira, e o Dependabot abre as atualizações na `dev`.
+Checagem, auditoria de dependências, CodeQL e Semgrep rodam **só na PR da `dev` para a `main`** ou à mão.
+Os três últimos também rodam toda segunda-feira, e o Dependabot abre as atualizações na `dev`, com pelo
+menos 7 dias de publicadas.
 
 Kali Linux é marca da OffSec. Este projeto usa as cores abertas do tema e cita o nome só para
 descrevê-las; o logotipo do dragão não aparece.
