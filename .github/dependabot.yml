@@ -1,9 +1,11 @@
 version: 2
+# `cooldown`: um pacote malicioso costuma ser descoberto nos primeiros dias.
 updates:
   - package-ecosystem: npm
     directory: /
     target-branch: dev
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
     groups:
       tauri: { patterns: ['@tauri-apps/*'] }
       xterm: { patterns: ['@xterm/*'] }
@@ -12,9 +14,11 @@ updates:
     directory: /src-tauri
     target-branch: dev
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
     groups:
       tauri: { patterns: ['tauri*'] }
   - package-ecosystem: github-actions
     directory: /
     target-branch: dev
     schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 7 }
