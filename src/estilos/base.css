@@ -1,0 +1,189 @@
+/* As cores vêm do tema em uso: aparencia-janela.ts define as primeiras. */
+:root {
+  --fundo: #23252e;
+  --texto: #ffffff;
+  --realce: #277fff;
+  --destaque: #2472e6;
+  --sobre-destaque: #ffffff;
+  --perigo: #d41919;
+  --sobre-perigo: #ffffff;
+  --fundo-janela: rgb(35 37 46 / 95%);
+
+  --moldura: color-mix(in srgb, var(--fundo) 86%, black);
+  --superficie: color-mix(in srgb, var(--fundo) 93%, var(--texto));
+  --elevado: color-mix(in srgb, var(--fundo) 86%, var(--texto));
+  --borda: color-mix(in srgb, var(--fundo) 80%, var(--texto));
+  --texto-suave: color-mix(in srgb, var(--texto) 68%, var(--fundo));
+  --texto-perigo: color-mix(in srgb, var(--perigo) 55%, var(--texto));
+  --realce-suave: color-mix(in srgb, var(--realce) 26%, var(--fundo));
+  --sombra: 0 12px 32px rgb(0 0 0 / 38%), 0 2px 8px rgb(0 0 0 / 24%);
+
+  --saida-forte: cubic-bezier(0.23, 1, 0.32, 1);
+  --raio: 6px;
+
+  font-family: Cantarell, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto);
+  color-scheme: dark;
+}
+
+:root[data-tom='claro'] {
+  --moldura: color-mix(in srgb, var(--fundo) 93%, black);
+  --superficie: color-mix(in srgb, var(--fundo) 97%, black);
+  --elevado: color-mix(in srgb, var(--fundo) 92%, black);
+  --borda: color-mix(in srgb, var(--fundo) 84%, black);
+  --texto-perigo: var(--perigo);
+  --realce-suave: color-mix(in srgb, var(--realce) 16%, var(--fundo));
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda) transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--realce);
+  outline-offset: 1px;
+}
+
+.icone {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.botao {
+  min-height: 30px;
+  padding: 0 14px;
+  border-radius: var(--raio);
+  background: var(--elevado);
+  box-shadow: inset 0 0 0 1px var(--borda);
+  white-space: nowrap;
+  transition:
+    transform 140ms var(--saida-forte),
+    background-color 120ms ease;
+}
+
+.botao-principal {
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  box-shadow: none;
+}
+
+.botao-perigo {
+  color: var(--texto-perigo);
+}
+
+.botao-icone {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  border-radius: var(--raio);
+  color: var(--texto-suave);
+  transition:
+    transform 140ms var(--saida-forte),
+    background-color 120ms ease;
+}
+
+.botao:active,
+.botao-icone:active {
+  transform: scale(0.97);
+}
+
+.campo-texto,
+.seletor {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--fundo);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.campo-texto::placeholder {
+  color: color-mix(in srgb, var(--texto) 50%, var(--fundo));
+}
+
+.campo-texto[aria-invalid='true'] {
+  border-color: var(--perigo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botao:hover {
+    background: color-mix(in srgb, var(--elevado) 90%, var(--texto));
+  }
+
+  .botao-principal:hover {
+    background: color-mix(in srgb, var(--destaque) 90%, black);
+  }
+
+  .botao-icone:hover {
+    background: var(--elevado);
+    color: var(--texto);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity, background-color, color !important;
+    transition-duration: 120ms !important;
+    animation: none !important;
+  }
+
+  .botao:active,
+  .botao-icone:active {
+    transform: none;
+  }
+}

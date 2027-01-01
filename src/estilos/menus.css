@@ -1,0 +1,79 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 210px;
+  max-width: calc(100vw - 12px);
+  max-height: calc(100vh - 12px);
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--superficie);
+  box-shadow:
+    inset 0 0 0 1px var(--borda),
+    var(--sombra);
+  transform-origin: top left;
+  transition:
+    opacity 120ms var(--saida-forte),
+    transform 120ms var(--saida-forte);
+}
+
+.menu:focus {
+  outline: none;
+}
+
+@starting-style {
+  .menu:not([data-sem-animacao]) {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 27px;
+  padding: 0 8px 0 4px;
+  border-radius: 5px;
+  text-align: left;
+}
+
+.menu-item:focus {
+  outline: none;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+}
+
+.menu-item:disabled {
+  color: var(--texto-suave);
+}
+
+.menu-marca {
+  display: grid;
+  place-items: center;
+  width: 18px;
+}
+
+.menu-rotulo {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-teclas {
+  padding-left: 28px;
+  color: var(--texto-suave);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.menu-item:focus .menu-teclas {
+  color: inherit;
+}
+
+.menu-separador {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--borda);
+}

@@ -1,0 +1,344 @@
+.janela {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Título */
+.barra-titulo {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 104px;
+  background: var(--moldura);
+}
+
+.titulo-texto {
+  margin: 0;
+  font-size: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.botoes-janela {
+  position: absolute;
+  inset: 0 6px 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.botao-janela {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  border-radius: var(--raio);
+  color: var(--texto-suave);
+  transition: background-color 120ms ease;
+}
+
+.botao-janela:active {
+  background: var(--borda);
+}
+
+/* Menus e novas abas */
+.barra-menu {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--moldura);
+}
+
+.menus,
+.botoes-aba {
+  display: flex;
+  align-items: center;
+}
+
+.titulo-menu {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--raio);
+}
+
+.titulo-menu[aria-expanded='true'] {
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+}
+
+.botao-perfis {
+  width: 20px;
+}
+
+/* Abas */
+.barra-abas {
+  display: flex;
+  flex: none;
+  height: 31px;
+  overflow: auto hidden;
+  background: var(--moldura);
+  scrollbar-width: none;
+}
+
+.aba {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  gap: 7px;
+  min-width: 112px;
+  max-width: 260px;
+  padding: 0 5px 0 11px;
+  color: var(--texto-suave);
+  box-shadow: inset -1px 0 0 var(--superficie);
+}
+
+.aba:focus-visible {
+  outline-offset: -2px;
+}
+
+.aba[aria-selected='true'] {
+  background: var(--fundo-janela);
+  color: var(--texto);
+  box-shadow: inset 0 2px 0 var(--realce);
+}
+
+.aba-titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aba-fechar {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  opacity: 0;
+}
+
+.aba[aria-selected='true'] .aba-fechar,
+.aba:focus-within .aba-fechar {
+  opacity: 1;
+}
+
+.aba-fechar:active {
+  background: var(--borda);
+}
+
+/* Painéis */
+.area-terminal {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--fundo-janela);
+}
+
+.conteudo-aba {
+  display: flex;
+  height: 100%;
+}
+
+.divisao {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.divisao-empilhado {
+  flex-direction: column;
+}
+
+.lado {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+
+.painel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Só há dúvida sobre qual painel recebe o teclado quando existe mais de um. */
+.conteudo-aba[data-dividida] .painel[data-ativo]::before {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2px;
+  background: var(--realce);
+  content: '';
+}
+
+.painel-terminal {
+  flex: 1;
+  min-height: 0;
+  margin: 5px 0 5px 5px;
+}
+
+.painel-terminal .xterm {
+  height: 100%;
+}
+
+/* Quem pinta o fundo é a janela, com a opacidade escolhida. A barra de rolagem do navegador sobra:
+   o xterm.js desenha a dele. */
+.painel-terminal .xterm .xterm-viewport {
+  overflow: hidden;
+  background: transparent;
+}
+
+.painel-fim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--superficie);
+  box-shadow: inset 0 1px 0 var(--borda);
+}
+
+.painel-fim span {
+  flex: 1;
+}
+
+.divisoria {
+  position: relative;
+  flex: none;
+  background: var(--borda);
+  touch-action: none;
+}
+
+/* A linha tem 1px; a área para pegar com o mouse, 9px. */
+.divisoria::after {
+  position: absolute;
+  z-index: 2;
+  content: '';
+}
+
+.divisao-ladoALado > .divisoria {
+  width: 1px;
+  cursor: col-resize;
+}
+
+.divisao-ladoALado > .divisoria::after {
+  inset: 0 -4px;
+}
+
+.divisao-empilhado > .divisoria {
+  height: 1px;
+  cursor: row-resize;
+}
+
+.divisao-empilhado > .divisoria::after {
+  inset: -4px 0;
+}
+
+.divisoria[data-arrastando],
+.divisoria:focus-visible {
+  background: var(--realce);
+}
+
+/* Busca */
+.barra-busca {
+  position: absolute;
+  top: 8px;
+  right: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 36px);
+  padding: 5px;
+  border-radius: 8px;
+  background: var(--superficie);
+  box-shadow:
+    inset 0 0 0 1px var(--borda),
+    var(--sombra);
+}
+
+.barra-busca .campo-texto {
+  width: 210px;
+  min-width: 0;
+  min-height: 26px;
+}
+
+.barra-busca input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.busca-resultado {
+  padding: 0 6px;
+  color: var(--texto-perigo);
+  white-space: nowrap;
+}
+
+.busca-resultado:empty {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botao-janela:hover {
+    background: var(--elevado);
+    color: var(--texto);
+  }
+
+  .botao-janela-fechar:hover {
+    background: var(--perigo);
+    color: var(--sobre-perigo);
+  }
+
+  .titulo-menu:hover:not([aria-expanded='true']) {
+    background: var(--elevado);
+  }
+
+  .aba:hover {
+    color: var(--texto);
+  }
+
+  .aba:hover .aba-fechar {
+    opacity: 1;
+  }
+
+  .aba-fechar:hover {
+    background: var(--elevado);
+  }
+
+  .divisoria:hover {
+    background: var(--realce);
+    transition: background-color 120ms ease 80ms;
+  }
+}
+
+.falha-na-partida {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  background: var(--fundo);
+}

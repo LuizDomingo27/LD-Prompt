@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule: { interval: weekly, day: monday }
+    groups:
+      tauri: { patterns: ['@tauri-apps/*'] }
+      xterm: { patterns: ['@xterm/*'] }
+      ferramentas: { dependency-type: development }
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    target-branch: dev
+    schedule: { interval: weekly, day: monday }
+    groups:
+      tauri: { patterns: ['tauri*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule: { interval: weekly, day: monday }

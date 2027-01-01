@@ -1,0 +1,34 @@
+# Dependências com falha conhecida: na PR da dev para a main e toda segunda-feira.
+name: Auditoria de dependências
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditoria:
+    name: npm e Rust
+    if: github.event_name != 'pull_request' || github.head_ref == 'dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: npm
+        run: npm audit --audit-level=moderate
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-audit
+      - name: Rust
+        if: always()
+        run: cargo audit --file src-tauri/Cargo.lock

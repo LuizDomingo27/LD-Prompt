@@ -1,0 +1,57 @@
+{
+  "name": "ld-prompt",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LD-Prompt: terminal da equipe com a aparência do Kali Linux",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:tela": "vite",
+    "build": "tauri build",
+    "build:tela": "vite build",
+    "tipos": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "formato": "prettier --check .",
+    "formatar": "prettier --write . && cargo fmt --manifest-path src-tauri/Cargo.toml",
+    "teste": "vitest run",
+    "teste:cobertura": "vitest run --coverage",
+    "teste:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
+    "build:e2e": "tauri build --debug --no-bundle",
+    "teste:e2e": "playwright test --project=aplicativo",
+    "build:maquina": "tauri build --debug --bundles nsis",
+    "teste:maquina": "playwright test --project=maquina",
+    "lint:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings"
+  },
+  "dependencies": {
+    "@fontsource/cantarell": "6.0.1",
+    "@fontsource/fira-code": "6.0.2",
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-clipboard-manager": "2.5.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-search": "0.16.0",
+    "@xterm/addon-web-links": "0.12.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@tauri-apps/cli": "2.13.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "24.19.5",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
